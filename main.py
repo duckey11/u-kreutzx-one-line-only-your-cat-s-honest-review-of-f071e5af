@@ -11,11 +11,11 @@ ENTRY = "You warm my laptop for eight hours a day, then act shocked when I sit o
 
 
 def main() -> None:
-    output_dir = "/output"
-    if not os.path.isdir(output_dir):
-        os.makedirs(output_dir, exist_ok=True)
-        os.chmod(output_dir, 0o755)
-    path = os.path.join(output_dir, "entry.txt")
+    dest_dir = "/output"
+    if not os.path.isdir(dest_dir):
+        os.makedirs(dest_dir, exist_ok=True)
+        os.chmod(dest_dir, 0o755)
+    path = os.path.join(dest_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
     os.chmod(path, 0o644)
